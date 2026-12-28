@@ -1,0 +1,56 @@
+Buildfile: <project>\build.xml
+
+clean:
+   [delete] Deleting directory <project>\build
+   [delete] Deleting directory <project>\dist
+
+compile:
+    [mkdir] Created dir: <project>\build\classes
+    [javac] Compiling 17 source files to <project>\build\classes
+
+compile-tests:
+    [mkdir] Created dir: <project>\build\test-classes
+    [javac] Compiling 3 source files to <project>\build\test-classes
+
+test:
+     [java] PASS 1: Four event prices and concert discount
+     [java] PASS 2: User names and email syntax validation
+     [java] PASS 3: Venue, price and event field validation
+     [java] PASS 4: Seat normalization, boundaries and row wrapping
+     [java] PASS 5: Purchase persists customer, UUID, exact price and seat
+     [java] PASS 6: Duplicate normalized seats rejected within an event
+     [java] PASS 7: Capacity and cancellation have distinct exceptions
+     [java] PASS 8: Unknown discounts and foreign events do not create sales
+     [java] PASS 9: Refund uses ticket event and releases that seat only
+     [java] PASS 10: Repeated and unknown-ticket refunds are rejected
+     [java] PASS 11: Nonrefundable events and cancellation exception to policy
+     [java] PASS 12: Purchase write failure leaves disk and memory unchanged
+     [java] PASS 13: Refund write failure preserves active ticket and seat
+     [java] PASS 14: Cancellation write failure preserves event state
+     [java] PASS 15: Restart restores tickets, occupancy, refunds and cancellation
+     [java] PASS 16: Unicode customer data round-trips
+     [java] PASS 17: Second instance cannot open the same file; close releases lock
+     [java] PASS 18: Corrupt, empty, unknown and duplicate-key stores fail closed
+     [java] PASS 19: Malformed saved fields and catalogue mismatches rejected
+     [java] PASS 20: Duplicate active seats and ticket identities rejected on reload
+     [java] PASS 21: Storage directory error does not return a successful purchase
+     [java] PASS 22: Closed service rejects writes
+     [java] PASS 23: Concurrent same-seat purchases result in exactly one sale
+     [java] PASS 24: UUID uniqueness and capacity under a larger booking batch
+     [java] ALL 24 REGRESSION GROUPS PASSED; 242 assertions.
+
+jar:
+    [mkdir] Created dir: <project>\dist
+      [jar] Building jar: <project>\dist\PrimePass.jar
+
+verify:
+
+compile:
+
+compile-tests:
+
+gui-test:
+     [java] ALL SWING SMOKE TESTS PASSED; 20 assertions.
+
+BUILD SUCCESSFUL
+Total time: 9 seconds

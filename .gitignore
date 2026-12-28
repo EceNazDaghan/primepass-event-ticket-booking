@@ -1,0 +1,13 @@
+build/
+dist/
+data/
+*.class
+*.log
+*.tmp
+*.lock
+/tickets.txt
+nbproject/private/
+.vs/
+.idea/
+.DS_Store
+Thumbs.db

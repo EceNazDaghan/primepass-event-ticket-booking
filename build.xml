@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="PrimePass" default="jar" basedir=".">
+  <description>Self-contained Java 17 build; no generated build-impl.xml dependency.</description>
+  <target name="compile">
+    <mkdir dir="build/classes"/>
+    <javac srcdir="src" destdir="build/classes" release="17" encoding="UTF-8" includeantruntime="false">
+      <compilerarg value="-Xlint:all"/><compilerarg value="-Werror"/>
+    </javac>
+  </target>
+  <target name="compile-tests" depends="compile">
+    <mkdir dir="build/test-classes"/>
+    <javac srcdir="tests" destdir="build/test-classes" release="17" encoding="UTF-8" includeantruntime="false">
+      <classpath><pathelement location="build/classes"/></classpath>
+      <compilerarg value="-Xlint:all"/><compilerarg value="-Werror"/>
+    </javac>
+  </target>
+  <target name="test" depends="compile-tests">
+    <java classname="primepass.PrimePassTests" fork="true" failonerror="true" dir="${basedir}">
+      <jvmarg value="-Djava.awt.headless=true"/>
+      <classpath><pathelement location="build/classes"/><pathelement location="build/test-classes"/></classpath>
+    </java>
+  </target>
+  <target name="gui-test" depends="compile-tests">
+    <java classname="primepass.SwingSmokeTests" fork="true" failonerror="true" dir="${basedir}">
+      <jvmarg value="-Djava.awt.headless=false"/>
+      <classpath><pathelement location="build/classes"/><pathelement location="build/test-classes"/></classpath>
+    </java>
+  </target>
+  <target name="jar" depends="compile">
+    <mkdir dir="dist"/>
+    <jar destfile="dist/PrimePass.jar" basedir="build/classes">
+      <manifest><attribute name="Main-Class" value="primepass.Main"/></manifest>
+    </jar>
+  </target>
+  <target name="run" depends="jar"><java jar="dist/PrimePass.jar" fork="true" failonerror="true" dir="${basedir}"/></target>
+  <target name="verify" depends="test,jar"/>
+  <target name="clean"><delete dir="${basedir}/build"/><delete dir="${basedir}/dist"/></target>
+</project>
